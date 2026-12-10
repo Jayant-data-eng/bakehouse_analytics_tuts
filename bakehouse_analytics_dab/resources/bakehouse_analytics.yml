@@ -25,6 +25,26 @@ resources:
         - task_key: notebook_task
           notebook_task:
             notebook_path: ../src/sample_notebook.ipynb
+      
+      tasks:
+        - task_key: customer_360
+          notebook_task:
+            notebook_path: ../src/customer_360
+
+        - task_key: transaction_summary
+          depends_on:
+            - task_key: customer_360
+          notebook_task:
+            notebook_path: ../src/transaction_360
+      tags:
+        dev: devmorejj2000
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog
+          default: dev_bakehouse_analytics
+        - name: schema
+          default: customer
 
       environments:
         - environment_key: default
