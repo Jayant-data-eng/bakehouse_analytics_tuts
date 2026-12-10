@@ -23,14 +23,14 @@ resources:
         # Task 1: Customer 360
         - task_key: customer_360
           notebook_task:
-            notebook_path: ../src/customer_360
+            notebook_path: ../src/customer_360.ipynb
 
         # Task 2: Transaction Summary
         - task_key: transaction_summary
           depends_on:
             - task_key: customer_360
           notebook_task:
-            notebook_path: ../src/transaction_360
+            notebook_path: ../src/transaction_360.ipynb
 
       tags:
         dev: devmorejj2000
